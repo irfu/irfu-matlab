@@ -284,7 +284,7 @@ end
 irf_zoom(ud.h(2),'x',xl);
 irf_zoom(ud.h(2),'y',yl);
 irf_timeaxis(ud.h(2));
-text(.5,-.6,['t_{2nd panedel} = t_{1st panel} - dt\newline  dt = ' tstr '\newline V_{discontinuity}=' vstr ' km/s ' coord_sys(ud) ],'units','normalized','verticalalignment','top','paren',ud.h(2));
+text(.5,-.6,['t_{2nd panel} = t_{1st panel} - dt\newlinedt = ' tstr '\newlineV_{discontinuity}=' vstr ' km/s ' coord_sys(ud) ],'interpreter','tex','units','normalized','verticalalignment','top','paren',ud.h(2));
 set(ud.hfig,'userdata',ud);
 end
 
@@ -330,7 +330,7 @@ else
 end
 axis(ud.h(2),[xl yl]);
 irf_timeaxis(ud.h(2));
-text(.5,-.6,['t_{2nd panedel} = t_{1st panel} - dt\newline dt = ' tstr '\newline V_{discontinuity}=' vstr ' km/s ' coord_sys(ud)],'units','normalized','verticalalignment','top','paren',ud.h(2));
+text(.5,-.6,['t_{2nd panel} = t_{1st panel} - dt\newlinedt = ' tstr '\newlineV_{discontinuity}=' vstr ' km/s ' coord_sys(ud)],'interpreter','tex','units','normalized','verticalalignment','top','paren',ud.h(2));
 set(ud.hfig,'userdata',ud);
 end
 
