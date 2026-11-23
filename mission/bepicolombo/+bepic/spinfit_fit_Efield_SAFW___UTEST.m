@@ -71,48 +71,48 @@ classdef spinfit_fit_Efield_SAFW___UTEST < matlab.unittest.TestCase
 
     % Generates NaN return value.
     function test_two_samples_per_FTWN(T)
-      actT = bepic.spinfit.fit_Efield_SAFW( ...
+      ActT = bepic.spinfit.fit_Efield_SAFW( ...
         tt2000Ar                = int64(    [ 01   06   11   16]'), ...
         spinPhaseRadAr          = wrapTo2Pi([0.1, 0.6, 0.1, 0.6]' * 2*pi), ...
         samplesAr               =           [  1; 2; 3; 4], ...
         dataGapMinNs            = int64(1000), ...
         nMinSamplesPerFitWindow = T.N_COEFF_OFFICIAL);
 
-      T.verifyEqual(actT.fitWindowCenterTt2000, int64([5; 15]))
-      T.verifyEqual(actT.c,                     NaN(2, T.N_COEFF_OFFICIAL))
-      T.verifyEqual(actT.cIrfu,                 NaN(2, T.N_COEFF_IRFU))
+      T.verifyEqual(ActT.fitWindowCenterTt2000, int64([5; 15]))
+      T.verifyEqual(ActT.c,                     NaN(2, T.N_COEFF_OFFICIAL))
+      T.verifyEqual(ActT.cIrfu,                 NaN(2, T.N_COEFF_IRFU))
     end
 
 
 
     % Generates finite+NaN return value.
     function test_finite_RV(T)
-      actT = bepic.spinfit.fit_Efield_SAFW( ...
+      ActT = bepic.spinfit.fit_Efield_SAFW( ...
         tt2000Ar                = int64([ 0:21 ]'), ...
         spinPhaseRadAr          = mod(  [0.0 : 0.1 : 2.1]' * 2*pi, 2*pi), ...
         samplesAr               =       [  0:21 ]', ...
         dataGapMinNs            = int64(1000), ...
         nMinSamplesPerFitWindow = max(T.N_COEFF_OFFICIAL, T.N_COEFF_IRFU));
 
-      T.verifyEqual(actT.fitWindowCenterTt2000, int64([5; 15; 25]))
-      T.verifyEqual(isfinite(actT.c),           [true(2, T.N_COEFF_OFFICIAL); false(1, T.N_COEFF_OFFICIAL)])
-      T.verifyEqual(isfinite(actT.cIrfu),       [true(2, T.N_COEFF_IRFU);     false(1, T.N_COEFF_IRFU    )])
+      T.verifyEqual(ActT.fitWindowCenterTt2000, int64([5; 15; 25]))
+      T.verifyEqual(isfinite(ActT.c),           [true(2, T.N_COEFF_OFFICIAL); false(1, T.N_COEFF_OFFICIAL)])
+      T.verifyEqual(isfinite(ActT.cIrfu),       [true(2, T.N_COEFF_IRFU);     false(1, T.N_COEFF_IRFU    )])
     end
 
 
 
     % Generates finite+NaN return value + data gap.
     function test_data_gap_finite_RV(T)
-      actT = bepic.spinfit.fit_Efield_SAFW( ...
+      ActT = bepic.spinfit.fit_Efield_SAFW( ...
         tt2000Ar                = int64([ [0:19]   1000+[20:41] ]'), ...
         spinPhaseRadAr          = mod(  [0.0 : 0.1 : 4.1]' * 2*pi, 2*pi), ...
         samplesAr               =       [  0:41 ]', ...
         dataGapMinNs            = int64(1000), ...
         nMinSamplesPerFitWindow = max(T.N_COEFF_OFFICIAL, T.N_COEFF_IRFU));
 
-      T.verifyEqual(actT.fitWindowCenterTt2000, int64([5; 1035; 1045]))
-      T.verifyEqual(isfinite(actT.c),           [true(2, T.N_COEFF_OFFICIAL); false(1, T.N_COEFF_OFFICIAL)])
-      T.verifyEqual(isfinite(actT.cIrfu),       [true(2, T.N_COEFF_IRFU);     false(1, T.N_COEFF_IRFU    )])
+      T.verifyEqual(ActT.fitWindowCenterTt2000, int64([5; 1035; 1045]))
+      T.verifyEqual(isfinite(ActT.c),           [true(2, T.N_COEFF_OFFICIAL); false(1, T.N_COEFF_OFFICIAL)])
+      T.verifyEqual(isfinite(ActT.cIrfu),       [true(2, T.N_COEFF_IRFU);     false(1, T.N_COEFF_IRFU    )])
     end
 
 
