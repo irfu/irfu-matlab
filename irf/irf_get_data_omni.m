@@ -36,7 +36,11 @@ function f = irf_get_data_omni( tint, parameter , database)
 %               'pc'    - PC index
 %               'ae'    - AE index
 %               'al'    - AL index
-%               'au'    - AL index
+%               'au'    - AU index
+%               'symd'  - SYM/D index
+%               'symh'  - SYM/H index
+%               'asyd'  - ASY/D index
+%               'asyh'  - ASY/H index
 %               'imfid' - Spacecraft ID for IMF, 50=IMP8, 51=WIND,
 %                         60=Geotail, 71=ACE
 %               'swid'  - Spacecraft ID for SW
@@ -196,6 +200,10 @@ for jj=1:length(iStart)
     case 'ae',     varOmni2=41;varOmni1min=37;
     case 'al',     varOmni2=52;varOmni1min=38;
     case 'au',     varOmni2=53;varOmni1min=39;
+    case 'symd',   varOmni2=-1;varOmni1min=40;
+    case 'symh',   varOmni2=-1;varOmni1min=41;    
+    case 'asyd',   varOmni2=-1;varOmni1min=42;
+    case 'asyh',   varOmni2=-1;varOmni1min=43;
     case 'kp',     varOmni2=38;varOmni1min=-1;
     case 'pc',     varOmni2=51;varOmni1min=44;
     case 'f10.7',  varOmni2=50;varOmni1min=-1;
