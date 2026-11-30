@@ -1,6 +1,6 @@
 %
-% matlab.unittest automatic test code for bepic.spinfit.utils (except for those
-% bepic.spinfit.utils functions which have dedicated test files).
+% matlab.unittest automatic test code for bepic.spinfit.utils (except for
+% those bepic.spinfit.utils functions which have dedicated test files).
 %
 %
 % Author: Erik P G Johansson, IRF, Uppsala, Sweden

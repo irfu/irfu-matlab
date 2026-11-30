@@ -15,7 +15,7 @@ classdef utils_assert_fitting_function_number_of_coefficients___UTEST < matlab.u
   %#####################
   %#####################
   properties(Constant)
-      FH_1 = @(C, x) (C(1)*x);
+      FH_2 = @(C, x) (C(1)*x + C(2)*x^2);
       FH_3 = @(C, x) (C(1)*x + C(2)*x^2 + C(3)*x^3);
   end
 
@@ -30,8 +30,8 @@ classdef utils_assert_fitting_function_number_of_coefficients___UTEST < matlab.u
   % default values. Test methods with arguments with the same name will be
   % called once for every element in the cell arrays.
   properties(TestParameter)
-    NON_1_N_COEFF = {0, 2, 3, 4}
-    NON_3_N_COEFF = {0, 1, 2, 4, 5}
+    NON_2_N_COEFF = {0, 1,    3, 4}
+    NON_3_N_COEFF = {0, 1, 2,    4, 5}
   end
 
 
@@ -46,20 +46,23 @@ classdef utils_assert_fitting_function_number_of_coefficients___UTEST < matlab.u
 
 
     function test_0(T)
-      bepic.spinfit.utils.assert_fitting_function_number_of_coefficients(T.FH_1, 1);
+      bepic.spinfit.utils.assert_fitting_function_number_of_coefficients(...
+        T.FH_2, 2);
     end
 
 
 
     function test_1(T)
-      bepic.spinfit.utils.assert_fitting_function_number_of_coefficients(T.FH_3, 3);
+      bepic.spinfit.utils.assert_fitting_function_number_of_coefficients(...
+        T.FH_3, 3);
     end
 
 
 
-    function test_exc_0(T, NON_1_N_COEFF)
+    function test_exc_0(T, NON_2_N_COEFF)
         T.assertError(...
-            @() bepic.spinfit.utils.assert_fitting_function_number_of_coefficients(T.FH_1, NON_1_N_COEFF), ...
+            @() bepic.spinfit.utils.assert_fitting_function_number_of_coefficients(...
+            T.FH_2, NON_2_N_COEFF), ...
             ?MException)
     end
 
@@ -67,7 +70,8 @@ classdef utils_assert_fitting_function_number_of_coefficients___UTEST < matlab.u
 
     function test_exc_1(T, NON_3_N_COEFF)
         T.assertError(...
-            @() bepic.spinfit.utils.assert_fitting_function_number_of_coefficients(T.FH_3, NON_3_N_COEFF), ...
+            @() bepic.spinfit.utils.assert_fitting_function_number_of_coefficients(...
+            T.FH_3, NON_3_N_COEFF), ...
             ?MException)
     end
 

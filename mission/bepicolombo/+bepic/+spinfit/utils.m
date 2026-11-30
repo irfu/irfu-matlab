@@ -258,7 +258,13 @@ classdef utils
         fittingFunctionFh, nCoeff ...
     )
       assert(isa(fittingFunctionFh, "function_handle"))
-      assert(isnumeric(nCoeff) & isscalar(nCoeff) & (nCoeff >= 0))
+      assert(isnumeric(nCoeff) & isscalar(nCoeff) & (nCoeff >= 2))
+      % IMPLEMENTATION NOTE: Require fitting function with at least two
+      % coefficients since functions with zero or one coefficients likely work
+      % when submitting more coefficients too, e.g. @(C, x) (C(1)*x) which
+      % makes this function fail. In principle, there is no guarantee that the
+      % function will work for functions with >=2 coefficients either, but the
+      % odds are better.
 
       X = NaN;
 
