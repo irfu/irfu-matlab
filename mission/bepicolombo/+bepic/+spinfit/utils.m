@@ -246,6 +246,54 @@ classdef utils
 
 
 
+    % Assert that the fitting function and the number of start coefficients
+    % is consistent.
+    %
+    % ARGUMENTS
+    % =========
+    % fittingFunctionFh
+    %       Function handle to function y = f(C, x), where C is 1D vector.
+    %
+    function assert_fitting_function_number_of_coefficients(...
+        fittingFunctionFh, nCoeff ...
+    )
+      assert(isa(fittingFunctionFh, "function_handle"))
+      assert(isnumeric(nCoeff) & isscalar(nCoeff) & (nCoeff >= 0))
+
+      X = NaN;
+
+      % ===================================
+      % Assert that nCoeffCorrect =< nCoeff
+      % ===================================
+      try
+        % NOTE: Should NOT raise exception.
+        C0 = zeros(1, nCoeff);
+        [~] = fittingFunctionFh(C0, X);
+      catch
+        error("The fitting function requires more coefficients" + ...
+          "  than specified.")
+      end
+
+      % ====================================
+      % Assert that nCoeffCorrect > nCoeff-1
+      %         <=> nCoeffCorrect >= nCoeff
+      % ====================================
+      if nCoeff >= 1
+        try
+          % NOTE: SHOULD raise exception.
+          C0 = zeros(1, nCoeff-1);
+          [~] = fittingFunctionFh(C0, X);
+        catch
+          return    % Do nothing(!)
+        end
+        error( ...
+          "The fitting function can be called with" + ...
+          " fewer coefficients than specified.")
+      end
+    end
+
+
+
   end    % methods(Static)
 
 

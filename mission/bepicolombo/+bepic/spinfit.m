@@ -812,6 +812,8 @@ classdef spinfit
       assert(A.nMinSamplesPerFtwn >= 0)
       assert(isempty(setdiff(["iBegin", "iEnd"], ...
         A.FtwnTable.Properties.VariableNames)))
+      bepic.spinfit.utils.assert_fitting_function_number_of_coefficients(...
+        A.fittingFunction, numel(A.fittingStartValue))
 
 
 
@@ -917,7 +919,7 @@ classdef spinfit
       % Alternative fit which IRF scientists (Anders Eriksson) want made in
       % parallel.
       IRFU_POT_FIT_FH = @(C, x) (C(1)*sin(x) + C(2)*cos(x) + C(3));
-      IRFU_POT_FIT_C0 = [0, 0, 0, 0, 0];
+      IRFU_POT_FIT_C0 = [0, 0, 0];
       N_COEFF_IRFU_POT_FIT = numel(bepic.spinfit.IRFU_POT_FIT_C0);
 
 
