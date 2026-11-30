@@ -807,7 +807,7 @@ classdef spinfit
       assert(iscolumn(A.spinPhaseRadAr)     & isa(     A.spinPhaseRadAr, "double"))
       assert(iscolumn(A.samplesAr)          & isa(     A.samplesAr,      "double"))
       assert(isa(     A.fittingFunction, "function_handle"))
-      assert(isrow(   A.fittingStartValue)  & isfloat(  A.fittingStartValue))
+      assert(iscolumn(A.fittingStartValue)  & isfloat(  A.fittingStartValue))
       assert(isscalar(A.nMinSamplesPerFtwn) & isnumeric(A.nMinSamplesPerFtwn))
       assert(A.nMinSamplesPerFtwn >= 0)
       assert(isempty(setdiff(["iBegin", "iEnd"], ...
@@ -858,11 +858,12 @@ classdef spinfit
         else
           ftwnCoefficientAr = NaN(nCoeff, 1);
         end
+        assert(iscolumn(ftwnCoefficientAr))
 
         % NOTE: Must use spin phase from before removing fill value samples.
         ftwnFitAr = A.fittingFunction(ftwnCoefficientAr, ftwnSpinPhaseRadAr1);
 
-        coefficientsAr(i, :) = ftwnCoefficientAr;
+        coefficientsAr(i, :) = ftwnCoefficientAr';    % NOTE: Column-->row
         fitCaAr{i, 1}        = ftwnFitAr;
 
         % Interpretation of "Averaged residual of sine fit of Ev".
@@ -913,13 +914,13 @@ classdef spinfit
       % https://chs.isee.nagoya-u.ac.jp/scwiki/doku.php?id=miosc:scteam:instrument:efd:ifdefinitiontomefisto:start
       % Y = A[0]*sin(X + A[1]) + A[2]
       OFFICIAL_POT_FIT_FH = @(C, x) (C(1)*sin(x + C(2)) + C(3));
-      OFFICIAL_POT_FIT_C0 = [0, 0, 0];
+      OFFICIAL_POT_FIT_C0 = [0; 0; 0];
       N_COEFF_OFFICIAL_POT_FIT = numel(bepic.spinfit.OFFICIAL_POT_FIT_C0);
 
       % Alternative fit which IRF scientists (Anders Eriksson) want made in
       % parallel.
       IRFU_POT_FIT_FH = @(C, x) (C(1)*sin(x) + C(2)*cos(x) + C(3));
-      IRFU_POT_FIT_C0 = [0, 0, 0];
+      IRFU_POT_FIT_C0 = [0; 0; 0];
       N_COEFF_IRFU_POT_FIT = numel(bepic.spinfit.IRFU_POT_FIT_C0);
 
 
@@ -943,13 +944,13 @@ classdef spinfit
       % NOTE: Resembles MMS spinfit, but is not the same!!!
 
       OFFICIAL_EFIELD_FIT_FH = @(C, x) (C(1)*cos(x - C(2)) + C(3)*sin(2*x) + C(4)*cos(2*x) + C(5) * x + C(6));
-      OFFICIAL_EFIELD_FIT_C0 = [0, 0, 0, 0, 0, 0];    % Start value for iterations.
+      OFFICIAL_EFIELD_FIT_C0 = [0; 0; 0; 0; 0; 0];    % Start value for iterations.
       N_COEFF_OFFICIAL_EFIELD_FIT = numel(bepic.spinfit.OFFICIAL_EFIELD_FIT_C0)
 
       % Alternative fit which IRF scientists (Anders Eriksson) want made in
       % parallel.
       IRFU_EFIELD_FIT_FH = @(C, x) (C(1) + C(2)*cos(x) + C(3)*sin(x) + C(4)*cos(2*x) + C(5)*sin(2*x))
-      IRFU_EFIELD_FIT_C0 = [0, 0, 0, 0, 0]
+      IRFU_EFIELD_FIT_C0 = [0; 0; 0; 0; 0]
       N_COEFF_IRFU_EFIELD_FIT = numel(bepic.spinfit.IRFU_EFIELD_FIT_C0)
 
 

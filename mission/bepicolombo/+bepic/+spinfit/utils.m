@@ -252,7 +252,7 @@ classdef utils
     % ARGUMENTS
     % =========
     % fittingFunctionFh
-    %       Function handle to function y = f(C, x), where C is 1D vector.
+    %       Function handle to function y = f(C, x), where C is column vector.
     %
     function assert_fitting_function_number_of_coefficients(...
         fittingFunctionFh, nCoeff ...
@@ -267,7 +267,7 @@ classdef utils
       % ===================================
       try
         % NOTE: Should NOT raise exception.
-        C0 = zeros(1, nCoeff);
+        C0 = zeros(nCoeff, 1);
         [~] = fittingFunctionFh(C0, X);
       catch
         error("The fitting function requires more coefficients" + ...
@@ -281,7 +281,7 @@ classdef utils
       if nCoeff >= 1
         try
           % NOTE: SHOULD raise exception.
-          C0 = zeros(1, nCoeff-1);
+          C0 = zeros(nCoeff-1, 1);
           [~] = fittingFunctionFh(C0, X);
         catch
           return    % Do nothing(!)
