@@ -1,5 +1,5 @@
 ! Skeleton table for the "bc_mmo_pwi-efd_l2pre_m-pot_8hz.cdf" CDF.
-! Generated: Thursday, 8-May-2026 09:36:50
+! Generated: Thursday, 1-Dec-2026 16:37:57
 ! CDF created/modified by CDF V3.9.1
 ! Skeleton table created by CDF V3.9.1_0
 
@@ -12,7 +12,7 @@
 
 ! Variables  G.Attributes  V.Attributes  Records  Dims  Sizes
 ! ---------  ------------  ------------  -------  ----  -----
-    0/3          21            27         0/z      0
+    0/5          21            27         0/z      0
 ! CDF_COMPRESSION: None
 ! (Valid compression: None, GZIP.1-9, RLE.0, HUFF.0, AHUFF.0)
 ! CDF_CHECKSUM: None
@@ -202,6 +202,74 @@
   ! --------        ----       -----
 
     "CATDESC"       CDF_CHAR  { "Spin-average potential of -Y (MEF2)" }
+    "DEPEND_0"      CDF_CHAR  { "epoch" }
+    "DISPLAY_TYPE"
+                    CDF_CHAR  { "time_series" }
+    "FIELDNAM"      CDF_CHAR  { "-Y Spin-average potential" }
+    "FILLVAL"       CDF_REAL4 { -1.0e+31 }
+    "FORMAT"        CDF_CHAR  { "E12.6" }
+    "LABLAXIS"      CDF_CHAR  { "potential" }
+    "UNITS"         CDF_CHAR  { "V" }
+    "VALIDMIN"      CDF_REAL4 { -6.553600e+04 }
+    "VALIDMAX"      CDF_REAL4 { 6.553600e+04 }
+    "VAR_TYPE"      CDF_CHAR  { "data" }
+    "SCALETYP"      CDF_CHAR  { "linear" } .
+
+  ! RV values were not requested.
+
+! Variable          Data      Number                 Record   Dimension
+! Name              Type     Elements  Dims  Sizes  Variance  Variances
+! --------          ----     --------  ----  -----  --------  ---------
+! Japan spinfit size
+!  "spinfit"        CDF_REAL4    1     1      6        T          T
+
+  "Vv1irf_8hz"      CDF_REAL4    1     1      1        T          T
+
+  ! VAR_COMPRESSION: None
+  ! (Valid compression: None, GZIP.1-9, RLE.0, HUFF.0, AHUFF.0)
+  ! VAR_SPARSERECORDS: None
+  ! (Valid sparserecords: None, sRecords.PAD, sRecords.PREV)
+  ! VAR_PADVALUE: -1.0e+30
+
+  ! Attribute       Data
+  ! Name            Type       Value
+  ! --------        ----       -----
+
+    "CATDESC"       CDF_CHAR  { "Spin-average potential of +Y (MEF1) irf" }
+    "DEPEND_0"      CDF_CHAR  { "epoch" }
+    "DISPLAY_TYPE"
+                    CDF_CHAR  { "time_series" }
+    "FIELDNAM"      CDF_CHAR  { "+Y Spin-average potential" }
+    "FILLVAL"       CDF_REAL4 { -1.0e+31 }
+    "FORMAT"        CDF_CHAR  { "E12.6" }
+    "LABLAXIS"      CDF_CHAR  { "potential" }
+    "UNITS"         CDF_CHAR  { "V" }
+    "VALIDMIN"      CDF_REAL4 { -6.553600e+04 }
+    "VALIDMAX"      CDF_REAL4 { 6.553600e+04 }
+    "VAR_TYPE"      CDF_CHAR  { "data" }
+    "SCALETYP"      CDF_CHAR  { "linear" } .
+
+  ! RV values were not requested.
+
+! Variable          Data      Number                 Record   Dimension
+! Name              Type     Elements  Dims  Sizes  Variance  Variances
+! --------          ----     --------  ----  -----  --------  ---------
+! Japan spinfit size
+!  "spinfit"        CDF_REAL4    1     1      6        T          T
+
+  "Vv2irf_8hz"      CDF_REAL4    1     1      1        T          T
+
+  ! VAR_COMPRESSION: None
+  ! (Valid compression: None, GZIP.1-9, RLE.0, HUFF.0, AHUFF.0)
+  ! VAR_SPARSERECORDS: None
+  ! (Valid sparserecords: None, sRecords.PAD, sRecords.PREV)
+  ! VAR_PADVALUE: -1.0e+30
+
+  ! Attribute       Data
+  ! Name            Type       Value
+  ! --------        ----       -----
+
+    "CATDESC"       CDF_CHAR  { "Spin-average potential of -Y (MEF2) irf" }
     "DEPEND_0"      CDF_CHAR  { "epoch" }
     "DISPLAY_TYPE"
                     CDF_CHAR  { "time_series" }
