@@ -329,7 +329,7 @@ classdef solo_local_file_db < solo_file_db
           rDir = fullfile(dbRootDir, 'latest', 'rpw');
         else
           % CASE: obj.dbRoot DOES NOT have subdirectory "latest/".
-          %       ==> Use RPW data (all subsystems) mirrored from ROC/LESIA.
+          %       ==> Use RPW data (all subsystems) mirrored from ROC/LIRA.
           %
           % Ex: obj.dbRoot == /data/solo/
           %               ==> /data/solo/remote/data/
