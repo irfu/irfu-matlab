@@ -1,6 +1,6 @@
 Directory for non-MATLAB files related to software "BIA_QL3" for generating
 official BIAS quicklooks/summary plots.
-The software is delivered to ROC/LESIA for execution there.
+The software is delivered to ROC/LIRA for execution there.
 
 
 USAGE
@@ -12,14 +12,14 @@ Syntax 2: matlab_executable YYYYMMDD input_bia_path input_lfr_wf_e_path output_d
 
 NOTES
 =====
-According to ROC (Milan Maksimovic, LESIA):
+According to ROC (Milan Maksimovic, LIRA):
     "Summary Plot" (SP) = Plot which summarizes the content of a single dataset
     "Quicklook"         = Plot which summarizes data for entire instrument.
 Hence this code generates what he calls "summary plots" and the MATLAB package
 is called "solo.sp". However, ROC has named the software "BIA_QL3"
 (QL=Quicklooks? L3?!) so the usage is inconsistent.
 --
-Since the software is run by ROC/LESIA, the code has to conform to the interface
+Since the software is run by ROC/LIRA, the code has to conform to the interface
 which they specify. There is no formal description of the interface, but see
 e.g.
 https://gitlab.obspm.fr/ROC/RCS/BIA_QL3/-/issues/1
@@ -34,12 +34,12 @@ irfu-matlab/mission/solar_orbiter/+solo/+sp/
     Includes among others bia_ql3.m which is the main MATLAB function.
 
 
-OFFICIAL DELIVERIES TO ROC/LESIA
-================================
+OFFICIAL DELIVERIES TO ROC/LIRA
+===============================
 The source code is included in irfu-matlab and the software is developed
 there. This code is then copied to the separate git repo
     https://gitlab.obspm.fr/ROC/RCS/BIA_QL3
-which is used for official deliveries to ROC/LESIA. Official versions are
+which is used for official deliveries to ROC/LIRA. Official versions are
 specified (tagged) in this git repo.
 
 
