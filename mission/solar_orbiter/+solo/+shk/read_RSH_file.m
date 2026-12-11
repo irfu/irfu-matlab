@@ -1,5 +1,5 @@
 %
-% Read a SOLO HK XML file as delivered by ROC (LESIA; not ESA) to RPW teams.
+% Read a SOLO HK XML file as delivered by ROC (LIRA; not ESA) to RPW teams.
 %
 %
 % ARGUMENTS
@@ -32,7 +32,7 @@
 %
 % PURPOSE AND SCOPE
 % =================
-% Read ONE SOLO HK XML file as delivered by ROC (LESIA; not ESA) to RPW teams.
+% Read ONE SOLO HK XML file as delivered by ROC (LIRA; not ESA) to RPW teams.
 % Code is only intended to return the data from one file, not really modify it.
 % Function only returns the data that has so far been needed. More return fields
 % can be added as needed.
