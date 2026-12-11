@@ -32,8 +32,8 @@ classdef const
     %     NOTE: There are no DSIs specified for IRFU-generated data, since those
     %     are not used for generating QLIs. If qli.batch was configured to use
     %     IRFU-generated data (which updates are not found in SOAR mirror or
-    %     LESIA mirror logs), then
-    %     (a) reading updates from LESIA logs would not work (and SOAR logs, if mirrored RPW datasets, which makes
+    %     LIRA mirror logs), then
+    %     (a) reading updates from LIRA logs would not work (and SOAR logs, if mirrored RPW datasets, which makes
     %     little sense).
     %     (b) DMRQ
     %     then the current (2024-12-16) QLI code can not handle the situation).

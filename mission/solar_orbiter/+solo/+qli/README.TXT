@@ -4,7 +4,7 @@ https://www.space.irfu.se/soloql/.
 
 QLI = QuickLooks IRFU ("IRFU quicklooks")
 
-NOTE: Not to be confused with LESIA's summary plots or BIA_QL3.
+NOTE: Not to be confused with LIRA's summary plots or BIA_QL3.
 NOTE: These quicklooks use both SolO/RPW datasets AND datasets from
 other instruments.
 

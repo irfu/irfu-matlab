@@ -117,6 +117,8 @@
 %     Search log file(s) for dataset filenames.
 %     LOG_TYPE_i = String constant specifying type of log: "LESIA" or "SOAR".
 %     Corresponds to keys into solo.qli.batch.const.SOURCE_DSI_DICT.
+%     NOTE: "LESIA" represents "LIRA" (the organization) for historical
+%           reasons.
 % "DMRQ"              maxNbrOfDays  firstDate  lastDate
 %     Use dates for which the file modification dates of the newest dataset is
 %     more recent than the file modification date of the oldest corresponding

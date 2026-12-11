@@ -72,7 +72,7 @@ classdef fmd
   %
   % ~BUG: Bad thinking: Implementation checks for *all* DSIs in *all* specified
   %       dataset directories.
-  %   If one would use both IRFU-generated and LESIA-mirrored dataset
+  %   If one would use both IRFU-generated and LIRA-mirrored dataset
   %   directories, then some datasets are found in both. Ideally, the algorithm
   %   should only check for the right datasets in the right directory.
   %   --
@@ -80,7 +80,7 @@ classdef fmd
   %     NOTE: If using subdirectories (for speeding up), e.g.
   %           /data/solo/remote/data/L3/lfr_efield/ for EFIELD,
   %           then these directories are separate from the space of the
-  %           directory IDs (SOAR, LESIA, IRFU) which specify logs.
+  %           directory IDs (SOAR, LIRA, IRFU) which specify logs.
   %   PROPOSAL: Caller should specify a list of dataset directories which are so
   %             granular that there is no overlap in datasets.
   %     Ex: /data/solo/data_irfu/latest/rpw/L3/ and
@@ -90,10 +90,10 @@ classdef fmd
   %   PROPOSITION: ~It is a harmless bug.
   %     PRO: Only leads to false positives (never false negatives), i.e. will
   %          only lead to generating more dates, not fewer.
-  %     PRO: Not yet using IRFU and LESIA simultaneously.
-  %     PRO: If using IRFU and LESIA simultaneously, then the overlapping DSIs
+  %     PRO: Not yet using IRFU and LIRA simultaneously.
+  %     PRO: If using IRFU and LIRA simultaneously, then the overlapping DSIs
   %          (currently BIAS L3) are more likely to be more recent in IRFU
-  %          directory, than in LESIA directory.
+  %          directory, than in LIRA directory.
   %       CON: Not just after a delivery of L3 datasets.
 
 

@@ -119,7 +119,7 @@ end
 % latter's log file is still continuously updated and may have a later file
 % modification date.
 %
-% PROBLEM: SOAR and LESIA log filenames contain the host name in the filename.
+% PROBLEM: SOAR and LIRA log filenames contain the host name in the filename.
 % The same log file name pattern therefore does not work on both anna and brain,
 % and one only wants to read the host's logs when running on the host.
 % Ex: so_qli2.anna.2024-07-19_18.34.20.log

@@ -176,7 +176,7 @@ classdef dasa
       UmdDtArray = solo.qli.const.EMPTY_DT_ARRAY;
 
       for i = 1:numel(dasaArgumentsCa)
-        % The type of log to use (SOAR sync log, LESIA sync log).
+        % The type of log to use (SOAR sync log, LIRA sync log).
         logFileDirPatternId = dasaArgumentsCa{i};
 
         assert(ischar(logFileDirPatternId), 'dasaArgumentsCa{%i} is not a string.', i)
