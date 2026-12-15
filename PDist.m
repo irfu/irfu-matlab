@@ -5426,6 +5426,194 @@ classdef PDist < TSeries
       PD = obj;
       PD.data(isnan(PD.data)) = 0;
     end
+    function newPD = subsweep(obj,varargin)
+      % PDIST.SUBSWEEP takes a 30 ms or 150 ms cadence skymap from MMS and
+      % unwraps the sweep to return a new PDist with properties where:
+      %
+      %   - each time no longer corresponds to the 3D skymap, but each
+      %     measurement that comprises the skymap. Each time will
+      %     correspond to data from 1 of the 32 energy bins, 8 of the 32
+      %     azimuthal bins, and all 16 polar bins.
+      %   - the cadence for this new data is approximately 30 ms divided by
+      %     128 ~ 0.2 ms for electrons, or 150 ms divided by 128 ~ 1.2 ms
+      %     for ions. The number 128 comes from dividing the total number
+      %     of E, phi, and theta bins (32 x 32 x 16) by the number of bins
+      %     per measurement (1 x 8 x 16). The cadence is NOT exactly 0.2 ms
+      %     or 1.2 ms and is defined by the step-time offsets, which are
+      %     ONLY given in 3.4.0 CDF files or later.
+      %
+      % Note: PDIST.length must be <= 100 due to handling of large data.
+      %
+      % newPD = PDIST.SUBSWEEP;
+      % newPD = PDIST.SUBSWEEP('validate',1); % run sanity check
+      %
+      % For more information, see: CMAD, Pollock+2016 (FPI instrument paper)
+      % and Mozer+2018 (PRL) for a good example of this method.
+
+      doSanityCheck = 0; % Pass 'validate' as arg to use
+      runOnce = 1;
+
+      nargs = numel(varargin);
+      have_options = 0;
+      if nargs > 0, have_options = 1; args = varargin(:); end
+
+      while have_options
+        l = 0;
+        switch(lower(args{1}))
+          case 'validate'
+            doSanityCheck = 1;
+            l = 2;
+          otherwise
+            l = 1;
+            irf.log('warning',sprintf('Input ''%s'' not recognized.',args{1}))
+        end
+        args = args(l+1:end);
+        if isempty(args), break, end
+      end
+
+      %%% ESSENTIAL CHECKS %%%
+      % Define cadence of full 3D measurements and counts integration time as
+      % defined by CMAD
+      PD = obj;
+      if PD.species == "electrons"
+        cadence = 0.030; % in s
+        int_time = 195; % in us
+      elseif PD.species == "ions"
+        cadence = 0.150; % in s
+        int_time = 1000; % in us
+      else
+        % throw error, need to know species, or could assume cadence
+        % corresponds to electrons/ions but possibility of resampled dists.
+        error('PDist.species must be defined as ''electrons'' OR ''ions''.')
+      end
+
+      % Confirm usec_offsets exists (if CDF file is 3.4.0)
+      % Also confirm it is same size as data.
+      if isempty(PD.ancillary.usec_offsets) || ...
+         any(size(PD.ancillary.usec_offsets) ~= size(PD.data),'all')
+        % throw error
+        error(['PDist.ancillary.usec_offsets not available or size does not match ' ...
+               'data. Ensure CDF file is 3.4.0 or later.'])
+      end
+
+      % Check length of PDist, must be <= 100, otherwise it'll become comparable
+      % to amount of RAM. Amount of data in ePDist is ~ 6.3 MB/s for full 3D skymap;
+      % so x 128 for newPDist ~ 0.8 GB/s -> 10s of electron data ~ 8 GB !!!
+      if PD.length > 100
+        % throw error
+        error(['PDist must contain 100 or fewer skymaps, equivalent to 3 seconds of ' ...
+               'data for electrons or 15 seconds for ions, otherwise deconstructing ' ...
+               'it into its individual measurements will take up too much memory. ' ...
+               'Use PDist.tlim to shorten.'])
+      end
+
+      %%% UNWRAP SUBSWEEP DATA %%%
+      % Create empty data/time arrays, these will have new sub30ms data/times added
+      % to them.
+      dims = size(PD.data); % dims = [N 32 32 16]
+      dims(1) = dims(1) * 128;
+      newData = nan(dims, 'like', PD.data); % initialise with NaN
+      newTime = zeros(size(PD.time) .* [128,1]); % must make EpochTT AFTER
+
+      % Loop through original time step
+      for it = 1:length(PD.time)
+
+        PD_i = PD.subsref(struct('type','()','subs',{{it}}));
+        data_3Dmeas = PD_i.data; % one 3D skymap data, 1x32x32x16
+        offsets = PD_i.ancillary.usec_offsets; % one steptime offsets skymap data
+
+        % Flatten arrays to be able to check uniqueness etc.
+        offsets_flat = reshape(offsets,[],1); % 16384x1
+        data_flat = reshape(data_3Dmeas,[],1); % 16384x1
+
+        % 128x1 sorted unique offset times (should get M = 128, N = 16384)
+        uniq = unique(offsets_flat);
+        M = numel(uniq);
+        N = numel(offsets_flat);
+
+        % For each individual measurement within the 30 ms sweep (DES) or 150 ms
+        % sweep (DIS), initialise skymap with NaN (these are all bins, only 128
+        % will be filled per single measurement)
+        newMat = NaN(M,N,class(data_flat)); % M x 16384
+
+        % Loop over all step-times, putting in ONLY the data from that unique time
+        for k = 1:M
+          mask = (offsets_flat == uniq(k));
+          newMat(k,mask) = data_flat(mask);
+        end
+
+        % reshape to 128 x 32 x 32 x 16
+        newData_3Dmeas = reshape(newMat,[M,32,32,16]);
+
+        %%% SANITY CHECK %%%
+        % Check that summing over the first dimension gives the original array
+        % (recovered data should equal data_3Dmeas)
+        if doSanityCheck
+          if runOnce
+            disp('Running validation...')
+            runOnce = 0;
+          end
+          recovered = sum(newData_3Dmeas,1,'omitnan'); % 1x32x32x16
+          if ~isequaln(recovered, data_3Dmeas)
+            % throw error
+            error('Could not deconstruct 3D skymap into individual measurements.')
+          end
+        end
+
+        % Store individual measurements and their times
+        idx1 = (it - 1) * M + 1;
+        idx2 = idx1 + M - 1;
+        % Append data
+        newData(idx1:idx2,:,:,:) = newData_3Dmeas;
+        % Append times (PDist.time is at centre of measurement, so subtract cadence/2)
+        start_3Dmeas = PD_i.time.tts - cadence/2;
+        % Time of measurement defined as start time (start_3Dmeas + uniq) + int_time/2
+        mid_singleMeas = (double(uniq(:)) + int_time/2) * 1e-6;
+        newTime(idx1:idx2) = start_3Dmeas + mid_singleMeas;
+
+      end
+
+      %%% CONSTRUCT newPD %%%
+      % Construct new PDist with newData and newTime
+      % Make ancillary.usec_offsets empty to avoid false deconstruction of
+      % already-deconstructed 3D PDist.
+
+      % Make EpochTT object
+      newTimes = EpochTT(newTime);
+
+      % Make new PDist, need to give it type 'skymap' and its dependencies:
+      % energy, phi (azimuthal angle), and theta (polar angle)
+      nt  = PD.length;
+      idx = repelem((1:nt)', M); % [1 1 1 ... 2 2 2 ...], size is nt*128 x 1
+
+      depNew = PD.depend;
+      for i = 1:numel(depNew)
+        if size(depNew{i},1) == nt
+          depNew{i} = depNew{i}(idx,:,:,:);
+        end
+      end
+
+      newPD = PDist(newTimes, newData, PD.type, depNew{:});
+      newPD.units        = PD.units;
+      newPD.species      = PD.species;
+      newPD.siConversion = PD.siConversion;
+
+      % Copy and paste ancillary data
+      % Some arrays need duplicating
+      anc = PD.ancillary;
+      ancNames  = fieldnames(anc);
+      for i = 1:numel(ancNames)
+          f = ancNames{i};
+          v = anc.(f);
+          if strcmp(f,'usec_offsets'), continue, end % handled separately
+          if ~isempty(v) && ~isscalar(v) && size(v,1) == nt
+              anc.(f) = v(idx,:); % repeat rows
+          end
+      end
+      anc.usec_offsets = [];
+      newPD.ancillary = anc;
+
+    end
   end
   % Plotting and other functions
   methods (Access = protected)
